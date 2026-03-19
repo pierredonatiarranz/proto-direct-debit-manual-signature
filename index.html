@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proto — Signature manuscrite prélèvement auto 🇩🇪</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F7F7F8;min-height:100vh;padding:32px 16px;font-size:14px;color:#26262C}
+.app{max-width:860px;margin:0 auto}
+
+/* Proto header */
+.proto-header{background:#fff;border:1px solid #E8E8EC;border-radius:12px;padding:20px 24px;margin-bottom:32px}
+.proto-title{font-size:16px;font-weight:700;color:#26262C;margin-bottom:4px}
+.proto-desc{font-size:13px;color:#656576;line-height:1.5}
+
+/* Top nav */
+.page-nav{display:flex;gap:0;border-bottom:2px solid #E8E8EC;margin-bottom:28px}
+.page-nav-btn{padding:12px 24px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:none;color:#656576;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .12s}
+.page-nav-btn.active{color:#4E49FC;border-bottom-color:#4E49FC}
+.page-nav-btn:hover:not(.active){color:#26262C}
+.page-content{display:none}
+.page-content.active{display:block}
+
+/* View switcher */
+.view-switcher{display:flex;gap:0;margin-bottom:24px;border:1px solid #E8E8EC;border-radius:8px;overflow:hidden;max-width:340px}
+.view-btn{flex:1;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:#fff;color:#656576;font-family:inherit;transition:all .12s;text-align:center}
+.view-btn+.view-btn{border-left:1px solid #E8E8EC}
+.view-btn.active-copro{background:#F5F5FF;color:#4E49FC}
+.view-btn.active-materani{background:#FFF7EB;color:#955804}
+.view-label{font-size:11px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.view-label.copro{color:#4E49FC}
+.view-label.materani{color:#955804}
+
+/* Stepper */
+.stepper{display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.step-item{display:flex;align-items:center}
+.step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.step-circle.active{background:#4E49FC;color:#fff}
+.step-circle.done{background:#13762C;color:#fff}
+.step-label{font-size:13px;margin-left:8px;white-space:nowrap}
+.step-label.active{color:#4E49FC;font-weight:500}
+.step-label.done{color:#13762C}
+.step-line{width:80px;height:2px;background:#E8E8EC;margin:0 12px}
+.step-line.done{background:#13762C}
+.step-line.active{background:#4E49FC}
+
+/* Cards */
+.card{background:#fff;border:1px solid #E8E8EC;border-radius:16px;padding:32px}
+.card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.card-icon{width:44px;height:44px;border-radius:12px;background:#F5F5FF;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-icon svg{width:22px;height:22px}
+.card-title{font-size:18px;font-weight:700;color:#26262C;margin-bottom:4px}
+.card-subtitle{font-size:14px;color:#656576;line-height:1.5}
+.help-link{color:#4E49FC;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+
+/* Buttons */
+.btn-row{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid #E8E8EC}
+.btn{height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:inherit;transition:all .12s}
+.btn-secondary{background:#fff;border:1px solid #E8E8EC;color:#656576}
+.btn-secondary:hover{background:#F7F7F8}
+.btn-primary{background:#4E49FC;color:#fff}
+.btn-primary:hover{background:#3D38E0}
+.btn-primary:disabled{background:#A2A1AF;cursor:not-allowed}
+
+.tag-materani{display:inline-flex;align-items:center;gap:4px;background:#FFF7EB;color:#955804;font-size:11px;font-weight:500;padding:3px 8px;border-radius:4px}
+.info-banner{background:#F5F5FF;border-radius:8px;padding:12px 16px;font-size:13px;color:#4E49FC;display:flex;align-items:flex-start;gap:8px;margin-bottom:20px;line-height:1.5}
+
+/* Choice cards */
+.signature-choice{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+.choice-card{border:1.5px solid #E8E8EC;border-radius:12px;padding:20px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:14px}
+.choice-card:hover{border-color:#8784FD;background:#FAFAFF}
+.choice-card.selected{border-color:#4E49FC;background:#F5F5FF}
+.choice-radio{width:20px;height:20px;border-radius:50%;border:2px solid #E8E8EC;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.choice-card.selected .choice-radio{border-color:#4E49FC}
+.choice-card.selected .choice-radio::after{content:'';width:10px;height:10px;border-radius:50%;background:#4E49FC}
+.choice-title{font-size:15px;font-weight:500;color:#26262C;margin-bottom:2px}
+.choice-desc{font-size:13px;color:#656576;line-height:1.5}
+
+/* Upload */
+.upload-zone{border:2px dashed #E8E8EC;border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:all .15s;margin:16px 0}
+.upload-zone:hover{border-color:#8784FD;background:#FAFAFF}
+.upload-zone.has-file{border-color:#13762C;background:#EFFBF2;border-style:solid}
+.upload-text{font-size:14px;color:#656576}
+.upload-text strong{color:#4E49FC}
+.upload-hint{font-size:12px;color:#A2A1AF;margin-top:6px}
+
+.form-label{font-size:14px;font-weight:500;color:#26262C}
+.recap-box{background:#F7F7F8;border-radius:8px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
+.recap-label{color:#A2A1AF}
+.recap-value{color:#26262C;font-weight:500}
+
+/* Success */
+.success-screen{text-align:center;padding:40px 20px}
+.success-icon{width:64px;height:64px;border-radius:50%;background:#EFFBF2;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.success-title{font-size:20px;font-weight:700;color:#26262C;margin-bottom:8px}
+.success-desc{font-size:14px;color:#656576;line-height:1.6;max-width:440px;margin:0 auto}
+.docs-saved{background:#F7F7F8;border-radius:12px;padding:20px;margin-top:24px;text-align:left;max-width:440px;margin-left:auto;margin-right:auto}
+.docs-saved-title{font-size:13px;font-weight:500;color:#656576;margin-bottom:12px}
+.doc-item{display:flex;align-items:center;gap:10px;padding:8px 0}
+.doc-item+.doc-item{border-top:1px solid #E8E8EC}
+.doc-icon{width:32px;height:32px;border-radius:8px;background:#F5F5FF;display:flex;align-items:center;justify-content:center}
+.doc-name{font-size:13px;color:#26262C}
+
+.loading-spinner{width:32px;height:32px;border:3px solid #E8E8EC;border-top-color:#4E49FC;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.flow-note{background:#fff;border:1px solid #E8E8EC;border-radius:8px;padding:14px 16px;font-size:13px;color:#656576;line-height:1.5;margin-bottom:24px;display:flex;align-items:flex-start;gap:8px}
+.flow-note svg{flex-shrink:0;margin-top:2px}
+
+.screen{display:none}
+.screen.active{display:block}
+
+/* Profile page */
+.section-tabs{display:flex;gap:8px;margin-bottom:20px}
+.section-tab{padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid #E8E8EC;border-radius:8px;background:#fff;color:#656576;font-family:inherit;transition:all .12s}
+.section-tab.active{background:#F5F5FF;color:#4E49FC;border-color:#4E49FC}
+.section-tab:hover:not(.active){background:#F7F7F8}
+
+.back-link{color:#4E49FC;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-bottom:16px}
+.profile-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.avatar{width:48px;height:48px;border-radius:50%;background:#F5F5FF;color:#4E49FC;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}
+.profile-name{font-size:20px;font-weight:700;color:#26262C}
+.profile-status{font-size:13px;color:#656576}
+.tabs-nav{display:flex;gap:0;border-bottom:1px solid #E8E8EC;margin-bottom:24px}
+.tab-btn-p{padding:10px 20px;font-size:14px;cursor:default;border:none;background:none;color:#656576;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab-btn-p.active{color:#4E49FC;border-bottom-color:#4E49FC;font-weight:500}
+.section-card{border:1px solid #E8E8EC;border-radius:12px;overflow:hidden;margin-bottom:24px;background:#fff}
+.section-header{padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.section-title{font-size:16px;font-weight:700;color:#26262C}
+.section-badge{font-size:12px;font-weight:500;padding:3px 10px;border-radius:4px}
+.section-badge.green{background:#EFFBF2;color:#13762C}
+.btn-modify{font-size:13px;color:#656576;background:#fff;border:1px solid #E8E8EC;border-radius:8px;padding:6px 14px;cursor:default;font-family:inherit}
+.sub-title{font-size:14px;font-weight:600;color:#26262C;padding:16px 24px 8px;border-top:1px solid #F0F0F3}
+.info-table{width:100%;border-collapse:collapse}
+.info-table tr{border-top:1px solid #F0F0F3}
+.info-table td{padding:12px 24px;font-size:14px;vertical-align:top}
+.info-table td:first-child{color:#656576;width:200px}
+.info-table td:last-child{color:#26262C}
+.link{color:#4E49FC;text-decoration:none}
+.link:hover{text-decoration:underline}
+.doc-row-multi{display:flex;flex-direction:column;gap:8px}
+.doc-row-item{display:flex;align-items:center;gap:8px}
+.doc-tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.doc-tag.auto{background:#F5F5FF;color:#4E49FC}
+.doc-tag.manual{background:#FFF7EB;color:#955804}
+.tab-content{display:none}
+.tab-content.active{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="proto-header">
+  <div class="proto-title">Proto — Flow signature manuscrite pour le prélèvement automatique 🇩🇪</div>
+  <div class="proto-desc">Permet aux Materani de valider un mandat via signature manuscrite quand le copropriétaire ne peut pas se connecter. Naviguez entre le flow de signature et la page info copropriétaire.</div>
+</div>
+
+<div class="page-nav">
+  <button class="page-nav-btn active" id="nav-flow" onclick="switchPage('flow')">Flow signature (étape 3)</button>
+  <button class="page-nav-btn" id="nav-profile" onclick="switchPage('profile')">Page info copropriétaire</button>
+</div>
+
+<!-- ==================== PAGE 1: FLOW ==================== -->
+<div class="page-content active" id="page-flow">
+
+  <div class="view-label copro" id="view-label-text">
+    <svg width="6" height="6"><circle cx="3" cy="3" r="3" fill="#4E49FC"/></svg>
+    Vue copropriétaire — flow inchangé
+  </div>
+  <div class="view-switcher">
+    <button class="view-btn active-copro" id="btn-copro" onclick="switchView('copro')">Vue copropriétaire</button>
+    <button class="view-btn" id="btn-materani" onclick="switchView('materani')">Vue Materani</button>
+  </div>
+
+  <div class="stepper">
+    <div class="step-item"><div class="step-circle done">✓</div><span class="step-label done">Infos personnelles</span></div>
+    <div class="step-line done"></div>
+    <div class="step-item"><div class="step-circle done">✓</div><span class="step-label done">Infos de paiement</span></div>
+    <div class="step-line active" id="line23"></div>
+    <div class="step-item"><div class="step-circle active" id="s3">3</div><span class="step-label active" id="s3label">Signature du mandat</span></div>
+  </div>
+
+  <!-- COPRO: e-signature (inchangé) -->
+  <div class="screen active" id="screen-copro">
+    <div class="flow-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#A2A1AF"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      Flow actuel inchangé côté copropriétaire.
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="#4E49FC"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg></div>
+        <div>
+          <div class="card-title">Signature du mandat de prélèvement automatique</div>
+          <div class="card-subtitle">Plus qu'une petite signature pour valider votre inscription au prélèvement automatique</div>
+          <a href="#" class="help-link" onclick="return false">ℹ Tout savoir sur le prélèvement automatique</a>
+        </div>
+      </div>
+      <div style="text-align:center;padding:40px 0">
+        <div class="loading-spinner"></div>
+        <div style="font-size:14px;color:#656576">Veuillez patienter quelques instants, nous préparons votre mandat</div>
+      </div>
+      <div class="btn-row"><button class="btn btn-secondary">Étape précédente</button></div>
+    </div>
+  </div>
+
+  <!-- MATERANI: Choix -->
+  <div class="screen" id="screen-materani-choice">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="#4E49FC"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg></div>
+        <div>
+          <div class="card-title">Comment souhaitez-vous valider le mandat ?</div>
+          <div class="card-subtitle">Choisissez le mode de signature adapté à la situation du copropriétaire.</div>
+        </div>
+      </div>
+      <div class="signature-choice">
+        <div class="choice-card selected" id="choice-electronic" onclick="selectChoice('electronic')">
+          <div class="choice-radio"></div>
+          <div>
+            <div class="choice-title">Signature électronique</div>
+            <div class="choice-desc">Le copropriétaire recevra un code par SMS ou email pour signer en ligne.</div>
+          </div>
+        </div>
+        <div class="choice-card" id="choice-manual" onclick="selectChoice('manual')">
+          <div class="choice-radio"></div>
+          <div>
+            <div class="choice-title">Signature manuscrite <span class="tag-materani">Materani</span></div>
+            <div class="choice-desc">Le copropriétaire ne peut pas se connecter ou recevoir de code. Vous devrez uploader le document signé manuellement.</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary">Étape précédente</button>
+        <button class="btn btn-primary" onclick="goToNextFromChoice()">Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATERANI: e-sign après choix -->
+  <div class="screen" id="screen-materani-esign">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="#4E49FC"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg></div>
+        <div>
+          <div class="card-title">Signature du mandat de prélèvement automatique</div>
+          <div class="card-subtitle">Plus qu'une petite signature pour valider l'inscription au prélèvement automatique</div>
+        </div>
+      </div>
+      <div style="text-align:center;padding:40px 0">
+        <div class="loading-spinner"></div>
+        <div style="font-size:14px;color:#656576">Veuillez patienter quelques instants, nous préparons votre mandat</div>
+      </div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="goBackToChoice()">Étape précédente</button></div>
+    </div>
+  </div>
+
+  <!-- MATERANI: Upload -->
+  <div class="screen" id="screen-upload">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="#4E49FC"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></div>
+        <div>
+          <div class="card-title">Upload du mandat signé manuellement</div>
+          <div class="card-subtitle">Uploadez le document de mandat signé à la main par le copropriétaire.</div>
+        </div>
+      </div>
+      <div class="info-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#4E49FC" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 4h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <div>Deux documents seront sauvegardés : le <strong>mandat Matera</strong> (généré automatiquement) + le <strong>document signé</strong> par le copropriétaire.</div>
+      </div>
+      <div style="margin-bottom:24px">
+        <div class="form-label" style="margin-bottom:8px">Document signé par le copropriétaire</div>
+        <div class="upload-zone" id="upload-zone" onclick="simulateUpload()">
+          <div id="upload-content">
+            <div style="margin-bottom:12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="#A2A1AF"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></div>
+            <div class="upload-text"><strong>Cliquez pour uploader</strong> ou glissez-déposez</div>
+            <div class="upload-hint">PDF, JPG ou PNG — max 10 Mo</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-bottom:24px">
+        <div class="form-label" style="margin-bottom:4px">Récapitulatif copropriétaire</div>
+        <div style="font-size:13px;color:#656576;margin-bottom:12px">Informations renseignées aux étapes précédentes</div>
+        <div class="recap-box">
+          <div><span class="recap-label">Nom</span><br><span class="recap-value">Gabriele WÜBKER</span></div>
+          <div><span class="recap-label">Téléphone</span><br><span class="recap-value">+33 7 85 15 40 05</span></div>
+          <div><span class="recap-label">Adresse</span><br><span class="recap-value">Pienzenauerstraße 53, 81925 München</span></div>
+          <div><span class="recap-label">IBAN</span><br><span class="recap-value">DE89 •••• •••• •••• 00</span></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goBackToChoice()">Retour</button>
+        <button class="btn btn-primary" id="btn-validate" disabled onclick="goToSuccess()">Valider le mandat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="screen" id="screen-success">
+    <div class="card">
+      <div class="success-screen">
+        <div class="success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="#13762C"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+        <div class="success-title">Mandat enregistré avec succès</div>
+        <div class="success-desc">Le mandat de prélèvement de <strong>Gabriele WÜBKER</strong> a été validé avec signature manuscrite.</div>
+        <div class="docs-saved">
+          <div class="docs-saved-title">Documents sauvegardés</div>
+          <div class="doc-item">
+            <div class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#4E49FC"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg></div>
+            <div><div class="doc-name">Mandat Matera — Prélèvement SEPA</div><div style="font-size:11px;color:#A2A1AF">Généré automatiquement</div></div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#4E49FC"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg></div>
+            <div><div class="doc-name">Mandat signé — Gabriele WÜBKER.pdf</div><div style="font-size:11px;color:#A2A1AF">Uploadé par le Materani</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:center"><button class="btn btn-primary" onclick="resetFlow()">Retour au tableau de bord</button></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== PAGE 2: PROFILE ==================== -->
+<div class="page-content" id="page-profile">
+
+  <div class="section-tabs">
+    <button class="section-tab active" id="tab-esign" onclick="switchProfileTab('esign')">Signature électronique (actuel)</button>
+    <button class="section-tab" id="tab-manual" onclick="switchProfileTab('manual')">Signature manuscrite (nouveau)</button>
+  </div>
+
+  <a href="#" class="back-link" onclick="return false">← Retour aux copropriétaires</a>
+  <div class="profile-header">
+    <div class="avatar">BH</div>
+    <div>
+      <div class="profile-name">Brigitte SCHWANECKE-HOTH & Manfred HOTH</div>
+      <div class="profile-status">À jour dans les paiements</div>
+    </div>
+  </div>
+  <div class="tabs-nav">
+    <button class="tab-btn-p">Historique de compte</button>
+    <button class="tab-btn-p active">Informations</button>
+    <button class="tab-btn-p">Documents</button>
+    <button class="tab-btn-p">Locataires</button>
+    <button class="tab-btn-p">E-mails</button>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Informations personnelles</div>
+      <button class="btn-modify">Modifier</button>
+    </div>
+    <table class="info-table">
+      <tr><td>Nom de l'entité</td><td>Brigitte SCHWANECKE-HOTH & Manfred HOTH</td></tr>
+      <tr><td>Prénom et nom</td><td>Brigitte & Manfred SCHWANECKE-HOTH & HOTH</td></tr>
+      <tr><td>Type de propriétaire</td><td>Propriétaire occupant</td></tr>
+      <tr><td>Email</td><td>manfredhoth@mailbox.org</td></tr>
+      <tr><td>Téléphone</td><td>+49 211 6411138</td></tr>
+      <tr><td>Adresse</td><td>Brehmstraße 56, 40239 Düsseldorf</td></tr>
+      <tr><td>Lots</td><td>Lot n°24 : 56-5.OG links</td></tr>
+    </table>
+  </div>
+
+  <!-- Signature électronique (actuel) -->
+  <div class="tab-content active" id="content-esign">
+    <div class="section-card">
+      <div class="section-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="section-title">Prélèvement automatique</div>
+          <span class="section-badge green">Activé</span>
+        </div>
+      </div>
+      <div class="sub-title">Informations de paiement</div>
+      <table class="info-table">
+        <tr><td>Nom</td><td>Brigitte SCHWANECKE-HOTH Manfred HOTH</td></tr>
+        <tr><td>Adresse</td><td>Brehmstraße 56, 40239 Düsseldorf</td></tr>
+        <tr><td>Mandat</td><td><a href="#" class="link" onclick="return false">Voir le document</a></td></tr>
+        <tr><td>Date d'inscription</td><td>7 novembre 2024</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Signature manuscrite (nouveau) -->
+  <div class="tab-content" id="content-manual">
+    <div class="section-card">
+      <div class="section-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="section-title">Prélèvement automatique</div>
+          <span class="section-badge green">Activé</span>
+        </div>
+      </div>
+      <div class="sub-title">Informations de paiement</div>
+      <table class="info-table">
+        <tr><td>Nom</td><td>Brigitte SCHWANECKE-HOTH Manfred HOTH</td></tr>
+        <tr><td>Adresse</td><td>Brehmstraße 56, 40239 Düsseldorf</td></tr>
+        <tr>
+          <td>Mandats</td>
+          <td>
+            <div class="doc-row-multi">
+              <div class="doc-row-item">
+                <a href="#" class="link" onclick="return false">Mandat Matera — Prélèvement SEPA</a>
+                <span class="doc-tag auto">Généré</span>
+              </div>
+              <div class="doc-row-item">
+                <a href="#" class="link" onclick="return false">Mandat signé — SCHWANECKE-HOTH.pdf</a>
+                <span class="doc-tag manual">Signé à la main</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr><td>Type de signature</td><td>Manuscrite</td></tr>
+        <tr><td>Date d'inscription</td><td>18 mars 2026</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+var currentView='copro',currentChoice='electronic',fileUploaded=false;
+
+function switchPage(p){
+  document.getElementById('nav-flow').classList.toggle('active',p==='flow');
+  document.getElementById('nav-profile').classList.toggle('active',p==='profile');
+  document.getElementById('page-flow').classList.toggle('active',p==='flow');
+  document.getElementById('page-profile').classList.toggle('active',p==='profile');
+}
+
+function switchView(v){
+  currentView=v;hideAllScreens();
+  document.getElementById('btn-copro').className='view-btn'+(v==='copro'?' active-copro':'');
+  document.getElementById('btn-materani').className='view-btn'+(v==='materani'?' active-materani':'');
+  var l=document.getElementById('view-label-text');
+  if(v==='copro'){l.className='view-label copro';l.innerHTML='<svg width="6" height="6"><circle cx="3" cy="3" r="3" fill="#4E49FC"/></svg> Vue copropriétaire — flow inchangé';document.getElementById('screen-copro').classList.add('active')}
+  else{l.className='view-label materani';l.innerHTML='<svg width="6" height="6"><circle cx="3" cy="3" r="3" fill="#955804"/></svg> Vue Materani — connecté sur le compte du copropriétaire';document.getElementById('screen-materani-choice').classList.add('active')}
+  resetStepper();resetUpload();currentChoice='electronic';selectChoice('electronic');
+}
+
+function hideAllScreens(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')})}
+function resetStepper(){document.getElementById('s3').textContent='3';document.getElementById('s3').className='step-circle active';document.getElementById('s3label').className='step-label active';document.getElementById('line23').className='step-line active'}
+function selectChoice(c){currentChoice=c;document.getElementById('choice-electronic').classList.toggle('selected',c==='electronic');document.getElementById('choice-manual').classList.toggle('selected',c==='manual')}
+function goToNextFromChoice(){hideAllScreens();if(currentChoice==='manual')document.getElementById('screen-upload').classList.add('active');else document.getElementById('screen-materani-esign').classList.add('active')}
+function goBackToChoice(){hideAllScreens();document.getElementById('screen-materani-choice').classList.add('active');resetUpload()}
+
+function simulateUpload(){
+  if(fileUploaded)return;fileUploaded=true;
+  var z=document.getElementById('upload-zone');z.classList.add('has-file');
+  z.innerHTML='<div style="display:flex;align-items:center;gap:12px;justify-content:center"><div style="width:36px;height:36px;background:#EFFBF2;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#13762C"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div><div><div style="font-size:14px;color:#13762C;font-weight:500">Mandat_signe_Wubker.pdf</div><div style="font-size:12px;color:#656576">1.2 Mo — PDF</div></div></div>';
+  document.getElementById('btn-validate').disabled=false;
+}
+function resetUpload(){
+  fileUploaded=false;var z=document.getElementById('upload-zone');z.classList.remove('has-file');
+  z.innerHTML='<div style="margin-bottom:12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="#A2A1AF"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></div><div class="upload-text"><strong>Cliquez pour uploader</strong> ou glissez-déposez</div><div class="upload-hint">PDF, JPG ou PNG — max 10 Mo</div>';
+  document.getElementById('btn-validate').disabled=true;
+}
+
+function goToSuccess(){
+  hideAllScreens();document.getElementById('screen-success').classList.add('active');
+  document.getElementById('s3').textContent='✓';document.getElementById('s3').className='step-circle done';
+  document.getElementById('s3label').className='step-label done';document.getElementById('line23').className='step-line done';
+}
+function resetFlow(){switchView(currentView)}
+
+function switchProfileTab(t){
+  document.getElementById('tab-esign').classList.toggle('active',t==='esign');
+  document.getElementById('tab-manual').classList.toggle('active',t==='manual');
+  document.getElementById('content-esign').classList.toggle('active',t==='esign');
+  document.getElementById('content-manual').classList.toggle('active',t==='manual');
+}
+</script>
+</body>
+</html>
